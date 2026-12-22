@@ -7,24 +7,26 @@
 <meta name="description" content="Ritik Agarwal is a full-stack software engineer at Noon. Projects, skills, competitive programming record, education and contact details.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Ritik Agarwal, software engineer">
-<meta property="og:description" content="Full-stack products at Noon and 99acres: projects, skills, competitive programming record and contact details.">
+<meta property="og:description" content="Full-stack products at Noon and 99acres: two playable projects, skills, competitive programming record and contact details.">
 <meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('ra-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23131B45'/%3E%3Ctext x='16' y='23' font-family='Arial,sans-serif' font-size='17' font-weight='700' text-anchor='middle' fill='%23FFE55C'%3ERA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sofia-sans@5.3.0/wght.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/sofia-sans-extra-condensed@5.3.0/wght.css">
 <style>
 :root{ /* Plan: indigo ink on cool paper. Tall condensed headlines over a plain text sans. A narrow left rail says where and when, the wide column says what. Yellow marker only on measured results. */
-  --paper:#F4F6FA;--wash:#E9EDF6;--ink:#131B45;--ink-2:#4B5380;--rule:#C5CCE0;--accent:#2A3FE0;--mark:#FFE55C;--mark-ink:#131B45;
+  --paper:#F4F6FA;--wash:#E9EDF6;--ink:#131B45;--ink-2:#4B5380;--rule:#C5CCE0;--accent:#2A3FE0;--mark:#FFE55C;--mark-ink:#131B45;--good:#17703F;--bad:#B42E25;
   --display:"Sofia Sans Extra Condensed Variable","Arial Narrow","Roboto Condensed",sans-serif;--text:"Sofia Sans Variable","Segoe UI",system-ui,sans-serif;
   --rail:14rem;--gutter:clamp(1.5rem,5vw,4.5rem);color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D1330;--wash:#151C44;--ink:#E9ECFA;--ink-2:#A6AED2;--rule:#2C3568;--accent:#93A4FF;--mark:#EBCB3D;--mark-ink:#0D1330;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#0D1330;--wash:#151C44;--ink:#E9ECFA;--ink-2:#A6AED2;--rule:#2C3568;--accent:#93A4FF;--mark:#EBCB3D;--mark-ink:#0D1330;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0D1330;--wash:#151C44;--ink:#E9ECFA;--ink-2:#A6AED2;--rule:#2C3568;--accent:#93A4FF;--mark:#EBCB3D;--mark-ink:#0D1330;--good:#7ADBA8;--bad:#FF9B90;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#0D1330;--wash:#151C44;--ink:#E9ECFA;--ink-2:#A6AED2;--rule:#2C3568;--accent:#93A4FF;--mark:#EBCB3D;--mark-ink:#0D1330;--good:#7ADBA8;--bad:#FF9B90;color-scheme:dark}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.55 var(--text);-webkit-font-smoothing:antialiased}
 h1,h2,h3,h4,p,ul,dl,dd,figure{margin:0}
 ul{padding:0;list-style:none}
 p,dd{text-wrap:pretty}
+[hidden]{display:none!important}
 a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.2em}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
@@ -38,21 +40,33 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 <body>
 
 <style>
-.top{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 2rem;padding-block:1.5rem 1.25rem;border-bottom:1px solid var(--rule)}
-.name{font:700 2.125rem/1 var(--display);letter-spacing:.01em}
-.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.75rem}
+.bar{background:var(--paper)}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.75rem;padding-block:1.1rem 1rem;border-bottom:1px solid var(--rule)}
+.name{font:700 2.125rem/1 var(--display);letter-spacing:.01em;margin-right:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:.25rem 1.6rem}
 .top nav a{color:var(--ink);font-weight:500;text-decoration:none;padding-block:.25rem}
-.top nav a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.top nav a:hover,.top nav a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
+.pill{font:600 .9375rem/1 var(--text);color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:999px;padding:.5rem .95rem;cursor:pointer}
+.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+@media (hover:hover){.pill:hover{background:var(--ink);color:var(--paper)}}
+@media (min-width:821px){.bar{position:sticky;top:0;z-index:5}}
+@media (max-width:1000px){.top nav .wide{display:none}}
+@media (max-width:820px){.top nav{order:3;flex-basis:100%}}
 </style>
-<header class="wrap">
-  <div class="top">
-    <h1 class="name">Ritik Agarwal</h1>
-    <nav aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#skills">Skills</a>
-      <a href="#education">Education</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<header class="bar">
+  <div class="wrap">
+    <div class="top">
+      <h1 class="name">Ritik Agarwal</h1>
+      <nav aria-label="Sections">
+        <a href="#play">Play</a>
+        <a href="#work">Work</a>
+        <a href="#skills">Skills</a>
+        <a href="#competitive-programming" class="wide">Competitive programming</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="pill" id="theme" type="button" hidden>Dark mode</button>
+    </div>
   </div>
 </header>
 
@@ -64,6 +78,7 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 .hero-body{display:grid;grid-template-columns:minmax(0,var(--rail)) minmax(0,1fr);column-gap:var(--gutter);margin-top:clamp(1.75rem,4vw,3rem)}
 .lede{grid-column:2;max-width:41rem;font-size:1.1875rem;line-height:1.5;display:grid;gap:.9rem}
 .reach{grid-column:1;grid-row:1;display:grid;gap:.45rem;align-content:start;font-weight:500;font-size:.9375rem;overflow-wrap:anywhere}
+.cta{display:inline-block;margin-top:.35rem;padding:.75rem 1.2rem;font-size:1rem;text-decoration:none}
 @media (max-width:820px){
   .hero-body{grid-template-columns:minmax(0,1fr);row-gap:1.5rem}
   .lede,.reach{grid-column:1;grid-row:auto}
@@ -76,6 +91,7 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
     <div class="lede">
       <p>I’m Ritik Agarwal, a Software Development Engineer 2 at Noon. I have worked as a software engineer since 2022, with React, Next.js, TypeScript and React Native on the front end and Python, FastAPI, SQLAlchemy and BigQuery on the back end.</p>
       <p>At Noon I shipped an end-to-end incentive platform, an automated Amazon product-mapping pipeline and AI-powered analytics tools. Before that, I built high-traffic web and mobile experiences at 99acres.</p>
+      <p><a class="pill solid cta" href="#play">Play my two latest projects</a></p>
     </div>
     <ul class="reach" aria-label="Where to reach me">
       <li><a href="mailto:ritik.stephenite@gmail.com">ritik.stephenite@gmail.com</a></li>
@@ -87,18 +103,111 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 
 <style>
 .sec{padding-top:clamp(3rem,7vw,5.25rem);scroll-margin-top:.5rem}
+@media (min-width:821px){.sec{scroll-margin-top:5.5rem}}
 .sec>h2{font:700 clamp(2.5rem,5.4vw,3.75rem)/1 var(--display);padding-bottom:1.1rem;border-bottom:2px solid var(--ink)}
+
+.play-note{max-width:62ch;margin-top:1.15rem;color:var(--ink-2)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem;margin-top:1.5rem;align-items:start}
+@media (max-width:980px){.games{grid-template-columns:minmax(0,1fr)}}
+.game{background:var(--wash);border:1px solid var(--rule);border-radius:.6rem;padding:1.25rem clamp(1rem,2.4vw,1.5rem) 1.5rem;scroll-margin-top:6rem}
+.game h3{font:700 2.125rem/1.02 var(--display);letter-spacing:.003em}
+.game-about{margin-top:.35rem;color:var(--ink-2);font-size:.9375rem}
+.game-body{margin-top:1.1rem;display:grid;gap:.9rem}
+.game-body:focus{outline:0}
+.game-body p{max-width:58ch}
+.game-body>.pill{justify-self:start}
+.solid{background:var(--ink);color:var(--paper)}
+@media (hover:hover){.solid:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}}
+.game-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.2rem 1rem;font-size:.9375rem;color:var(--ink-2)}
+.game-meta b{color:var(--ink);font-weight:700}
+.hint{color:var(--ink-2);font-size:.9375rem}
+.say{min-height:1.55em;font-weight:500}
+.good{color:var(--good)}
+.bad{color:var(--bad)}
+.headline{font:700 2rem/1.05 var(--display)}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
+
+.kpis{display:grid;gap:.55rem}
+.kpi{display:grid;gap:.55rem;background:var(--paper);border:1px solid var(--rule);border-radius:.45rem;padding:.7rem .8rem .8rem}
+.kpi.flag{border-color:var(--bad);box-shadow:inset 3px 0 0 var(--bad)}
+.kpi-head{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .75rem}
+.kpi-head b{font-weight:700}
+.kpi-head>span{color:var(--ink-2);font-size:.875rem}
+.kpi-head>.kpi-points{margin-left:auto;display:flex;align-items:center;gap:.4rem}
+.kpi-points output{min-width:2.4ch;text-align:center;font-weight:700;font-size:1.0625rem;color:var(--ink);font-variant-numeric:tabular-nums}
+.step{width:1.9rem;height:1.9rem;padding:0;border-radius:50%;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 1.05rem/1 var(--text);cursor:pointer}
+.step:disabled{opacity:.35;cursor:default}
+.kpi-bands,.band-list{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+.band{display:inline-flex;align-items:baseline;gap:.35rem;padding:.22rem .5rem;border:1px solid var(--rule);border-radius:.3rem;font-weight:600;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.band i{font-style:normal;font-weight:500;font-size:.75rem;color:var(--ink-2)}
+.kpi-bands .pill{margin-left:auto;font-size:.8125rem;padding:.4rem .7rem}
+.total b{font-size:1.25rem;font-variant-numeric:tabular-nums}
+.total.off b{color:var(--bad)}
+.problems{display:grid;gap:.3rem;font-weight:500}
+.scores{display:grid;gap:.5rem}
+.scores li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.15rem .75rem;align-items:baseline;background:var(--paper);border:1px solid var(--rule);border-radius:.45rem;padding:.6rem .8rem .7rem}
+.scores b{font-weight:700}
+.scores .got{font-weight:700;font-variant-numeric:tabular-nums}
+.scores .how{grid-column:1/-1;color:var(--ink-2);font-size:.9375rem}
+.meter{grid-column:1/-1;height:.4rem;margin-top:.25rem;border-radius:999px;background:var(--rule);overflow:hidden}
+.meter i{display:block;height:100%;border-radius:999px;background:var(--accent)}
+
+.sku{display:grid;gap:.2rem;background:var(--paper);border:1px solid var(--ink);border-radius:.45rem;padding:.7rem .8rem}
+.sku b{font-weight:700}
+.sku small,.cand small{color:var(--ink-2);font-size:.875rem}
+.cands{display:grid;gap:.5rem}
+.cand{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.05rem .7rem;align-items:center;width:100%;padding:.6rem .8rem;text-align:left;border:1px solid var(--rule);border-radius:.45rem;background:var(--paper);color:var(--ink);font:500 1rem/1.35 var(--text);cursor:pointer}
+.cand .key{grid-row:1/span 2;display:grid;place-items:center;width:1.6rem;height:1.6rem;border-radius:50%;border:1px solid var(--ink-2);color:var(--ink-2);font-size:.8125rem;font-weight:600}
+.cand small{grid-column:2}
+@media (hover:hover){.cand:not(:disabled):hover{border-color:var(--ink)}}
+.cand:disabled{cursor:default;color:var(--ink);opacity:1}
+.cand.right{border-color:var(--good);box-shadow:inset 0 0 0 1px var(--good)}
+.cand.wrong{border-color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+.pic{display:block;width:100%;height:auto;background:#F6F7FB;border-radius:.35rem}
+.sku .pic{max-width:13rem;margin-inline:auto}
+@media (max-width:520px){.band{padding:.2rem .35rem;gap:.25rem;font-size:.875rem}}
+.cands.pics{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cands.pics .cand{grid-template-columns:minmax(0,1fr);justify-items:center;gap:.4rem;padding:.5rem}
+.cands.pics .key{grid-row:auto}
+.cands.pics .cand>span:last-child{width:100%}
+</style>
+<section class="sec play" id="play">
+  <h2>Play my two latest projects</h2>
+  <p class="play-note">Two short games. Each is a simplified model of something I built at Noon. The products, KPIs, numbers and scoring rules inside the games are invented for play.</p>
+  <div class="games">
+    <article class="game" id="game-goals" aria-labelledby="game-goals-title">
+      <h3 id="game-goals-title">Get the goal sheet approved</h3>
+      <p class="game-about">A model of the Incentive Management Platform. <a href="#project-incentive" data-project>Read about the project</a></p>
+      <div class="game-body" tabindex="-1"><p>This game needs JavaScript to run.</p></div>
+    </article>
+    <article class="game" id="game-match" aria-labelledby="game-match-title">
+      <h3 id="game-match-title">Match the SKU</h3>
+      <p class="game-about">A model of the Amazon product-mapping pipeline. <a href="#project-mapping" data-project>Read about the project</a></p>
+      <div class="game-body" tabindex="-1"><p>This game needs JavaScript to run.</p></div>
+    </article>
+  </div>
+</section>
+
+<style>
 .row{display:grid;grid-template-columns:minmax(0,var(--rail)) minmax(0,1fr);column-gap:var(--gutter);padding-block:1.75rem 2.5rem;border-top:1px solid var(--ink)}
-.sec>h2+.row{border-top:0}
+.sec>h2+.row,.sec>h2+[hidden]+.row{border-top:0}
 .row h3{font:700 1.0625rem/1.35 var(--text)}
 .meta{align-self:start}
 .meta p{color:var(--ink-2);font-size:.9375rem;line-height:1.45}
-@media (min-width:821px){.work .meta{position:sticky;top:1.5rem}}
+@media (min-width:821px){.work .meta{position:sticky;top:6.25rem}}
 @media (max-width:820px){.row{grid-template-columns:minmax(0,1fr);row-gap:1.25rem;padding-block:1.5rem 2rem}}
 
+.filter{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem .6rem;padding-block:1.15rem 1.25rem}
+.filter-label{color:var(--ink-2);font-size:.9375rem;margin-right:.3rem}
+.filter .n{font-weight:500;opacity:.65;margin-left:.4em}
+.filter-status{color:var(--ink-2);font-size:.9375rem;margin-left:auto}
+@media (max-width:820px){.filter-status{margin-left:0;flex-basis:100%}}
+
 .projects{display:grid;gap:2.5rem}
-.projects>*+*{border-top:1px solid var(--rule);padding-top:2.25rem}
+.projects>:not([hidden])~:not([hidden]){border-top:1px solid var(--rule);padding-top:2.25rem}
+.project{scroll-margin-top:6rem}
 .project h4{font:700 2.125rem/1.02 var(--display);letter-spacing:.003em}
+.play-link{font-weight:600;font-size:.9375rem}
 .stack{color:var(--ink-2);font-size:.9375rem;margin-top:.4rem}
 .project p{max-width:62ch}
 .project p+p,.prose p+p{margin-top:.85rem}
@@ -106,7 +215,7 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2.25rem clamp(1.5rem,4vw,3rem)}
 @media (max-width:700px){
   .pair{grid-template-columns:minmax(0,1fr)}
-  .pair>*+*{border-top:1px solid var(--rule);padding-top:2.25rem}
+  .pair>:not([hidden])~:not([hidden]){border-top:1px solid var(--rule);padding-top:2.25rem}
 }
 
 .parts{margin-top:1.4rem;display:grid;grid-template-columns:minmax(0,11.5rem) minmax(0,1fr)}
@@ -125,18 +234,31 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 .lanes-box{background:var(--wash);border:1px solid var(--rule);border-radius:.5rem;padding:.9rem .9rem 1rem;text-align:center;font-size:.875rem;line-height:1.3}
 .lanes-in{padding-bottom:.65rem;border-bottom:1px solid var(--rule)}
 .lanes-box ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.lane-name{display:flex;align-items:flex-end;justify-content:center;min-height:3.9rem;padding:.5rem .1rem .4rem;font-size:.8125rem;line-height:1.2;font-weight:600}
+.lane-name{display:flex;align-items:center;justify-content:center;width:calc(100% - .3rem);min-height:3.6rem;margin:.6rem .15rem 0;padding:.2rem .15rem;font:600 .8125rem/1.2 var(--text);color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:.35rem}
 .track{display:block;position:relative;height:6.5rem}
 .track::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--ink-2);opacity:.5}
 .dot{position:absolute;left:50%;top:var(--rest);width:.5rem;height:.5rem;margin-left:-.25rem;border-radius:50%;background:var(--accent)}
 @media (prefers-reduced-motion:no-preference){.dot{top:0;animation:fall var(--t) linear var(--d) infinite}}
 @keyframes fall{0%{transform:translateY(0);opacity:0}12%,86%{opacity:1}100%{transform:translateY(6rem);opacity:0}}
+.lanes.paused .dot{animation-play-state:paused}
 .gate{background:var(--ink);color:var(--paper);font-weight:600;border-radius:.25rem;padding:.5rem .6rem}
 .lanes-out{padding-top:.65rem}
 .lanes figcaption{margin-top:.6rem;color:var(--ink-2);font-size:.875rem}
+.lanes-controls{margin-top:.55rem}
+.lanes-controls .pill{flex:none;font-size:.8125rem;padding:.42rem .75rem}
 </style>
 <section class="sec work" id="work">
   <h2>Work</h2>
+
+  <div class="filter" id="work-filter" role="group" aria-label="Filter work by area" hidden>
+    <span class="filter-label">Show</span>
+    <button class="pill" type="button" data-area="all" aria-pressed="true">All work</button>
+    <button class="pill" type="button" data-area="frontend" aria-pressed="false">Front end</button>
+    <button class="pill" type="button" data-area="backend" aria-pressed="false">Back end and data</button>
+    <button class="pill" type="button" data-area="ai" aria-pressed="false">AI</button>
+    <button class="pill" type="button" data-area="mobile" aria-pressed="false">Mobile</button>
+    <p class="filter-status" id="work-status" aria-live="polite"></p>
+  </div>
 
   <div class="row">
     <div class="meta">
@@ -146,9 +268,10 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
     </div>
     <div class="projects">
 
-      <article class="project">
+      <article class="project" id="project-incentive" data-areas="frontend backend">
         <h4>Incentive Management Platform</h4>
         <p class="stack">Next.js, React, TypeScript, Python, FastAPI, SQLAlchemy, MySQL, BigQuery</p>
+        <p class="play-link"><a href="#game-goals">Play this project</a></p>
         <p>An end-to-end incentive management system that I architected and built from scratch, front end and back end. Category teams across Noon’s GCC markets use it to define, track and approve performance goals.</p>
         <dl class="parts">
           <dt>KPI Catalog and Goal Builder</dt>
@@ -164,16 +287,17 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
         </dl>
       </article>
 
-      <article class="project">
+      <article class="project" id="project-mapping" data-areas="backend ai">
         <h4>Amazon product mapping</h4>
         <p class="stack">Python, Temporal, BigQuery, LLMs</p>
+        <p class="play-link"><a href="#game-match">Play this project</a></p>
         <div class="with-figure">
           <div class="prose">
             <p>An automated Temporal pipeline that matches Noon SKUs to Amazon listings in the UAE and KSA at about <mark>90K SKUs a day</mark>.</p>
             <p>A lane-based engine matches on barcode, brand catalog pulls, model numbers, vision and LLM matching, with pack, size and colour variant checks. It is fed from BigQuery priority lists and keeps itself running with self-healing retries and stuck-work recovery.</p>
             <p>I also built validation of <mark>3.7M</mark> seller-provided Amazon ASINs. Matches were audited at <mark>98.5% accuracy</mark> for about <mark>$0.37 per 1,000 SKUs</mark>.</p>
           </div>
-          <figure class="lanes">
+          <figure class="lanes" id="lanes">
             <div class="lanes-box">
               <p class="lanes-in">Noon SKUs, from BigQuery priority lists</p>
               <ul>
@@ -187,17 +311,20 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
               <p class="lanes-out">Matched Amazon listings, UAE and KSA</p>
             </div>
             <figcaption>The lane-based matching engine, simplified.</figcaption>
+            <div class="lanes-controls" id="lanes-controls" hidden>
+              <button class="pill" id="lanes-pause" type="button">Pause motion</button>
+            </div>
           </figure>
         </div>
       </article>
 
       <div class="pair">
-        <article class="project">
+        <article class="project" data-areas="ai frontend">
           <h4>Canvas, AI data analytics</h4>
           <p>I contributed to Canvas, an AI-powered data-analytics workspace with resizable, drag-and-drop tiles and charts generated from natural-language prompts.</p>
           <p>I migrated tile generation to an async polling pipeline so long queries run without blocking the UI, and added a multi-agent analysis mode with a streamlined Analyze flow.</p>
         </article>
-        <article class="project">
+        <article class="project" data-areas="ai">
           <h4>Sage and MBR digests</h4>
           <p>I built Monthly Business Review (MBR) digests with tabbed category reviews, GMV and category-health scorecards, and YoY-labeled trend lines.</p>
           <p>I also enhanced Sage, a conversational-analytics assistant, with conversation pinning, result download and debug tooling.</p>
@@ -214,12 +341,12 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
       <p>April 2023 to June 2025</p>
     </div>
     <div class="projects">
-      <article class="project">
+      <article class="project" data-areas="frontend">
         <h4>Information architecture revamp</h4>
         <p>I reorganized 99acres content into a tab-based structure so users could discover content and inventory more easily, delivering smooth UIs across all tabs with key performance metrics in check.</p>
         <p>The revamp drove a <mark>15% increase</mark> in listing conversion rate and an <mark>8% increase</mark> in average time on page.</p>
       </article>
-      <article class="project">
+      <article class="project" data-areas="mobile frontend">
         <h4>Property Search Page migration to React Native</h4>
         <p>I migrated the Property Search Page to React Native across Android and iOS from a single code base, driving a <mark>40% increase</mark> in page traffic.</p>
         <p>I brought Android ANR to <mark>&lt;1</mark> by profiling re-renders and load with Flipper, minimized memory leaks across pages, and partnered with design on animated, interactive UX.</p>
@@ -234,7 +361,7 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
       <p>June 2022 to March 2023</p>
     </div>
     <div class="projects">
-      <article class="project">
+      <article class="project" data-areas="mobile frontend">
         <h4>Search Form revamp</h4>
         <p>I revamped the 99acres Search Form, reaching search conversion of <mark>40k+ users a day</mark> on Android and <mark>25k</mark> on iOS.</p>
         <p>I integrated parallel API calls for property data when users land on the Search Page from the search form, improving perceived load time.</p>
@@ -316,8 +443,6 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 <style>
 .contact .row{align-items:baseline;overflow-wrap:anywhere}
 .contact .row>div{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
-.copy{font:600 .9375rem/1 var(--text);color:var(--ink);background:transparent;border:1px solid var(--ink);border-radius:999px;padding:.5rem .95rem;cursor:pointer}
-.copy:hover{background:var(--ink);color:var(--paper)}
 .foot{margin-top:clamp(3rem,7vw,5rem);padding-block:1.5rem 3rem;border-top:1px solid var(--rule);color:var(--ink-2);font-size:.9375rem}
 </style>
 <section class="sec slim contact" id="contact">
@@ -326,7 +451,7 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
     <h3>Email</h3>
     <div>
       <a href="mailto:ritik.stephenite@gmail.com">ritik.stephenite@gmail.com</a>
-      <button class="copy" id="copy-email" type="button">Copy email</button>
+      <button class="pill" id="copy-email" type="button">Copy email</button>
     </div>
   </div>
   <div class="row">
@@ -346,18 +471,506 @@ mark{background:var(--mark);color:var(--mark-ink);font-weight:600;padding:.02em 
 </footer>
 
 <script>
-const copyButton = document.getElementById('copy-email');
-let resetTimer;
-copyButton.addEventListener('click', async () => {
-  try {
-    await navigator.clipboard.writeText('ritik.stephenite@gmail.com');
-    copyButton.textContent = 'Copied';
-  } catch {
-    copyButton.textContent = 'Could not copy. Select the address instead.';
+(() => {
+  const root = document.documentElement;
+  const state = { area: 'all' };
+
+  // Copy email
+  const copyButton = document.getElementById('copy-email');
+  let resetTimer;
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText('ritik.stephenite@gmail.com');
+      copyButton.textContent = 'Copied';
+    } catch {
+      copyButton.textContent = 'Could not copy. Select the address instead.';
+    }
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(() => { copyButton.textContent = 'Copy email'; }, 2600);
+  });
+
+  // Light and dark. The button names the mode it switches to.
+  const themeButton = document.getElementById('theme');
+  const prefersDark = matchMedia('(prefers-color-scheme: dark)');
+  const theme = () => {
+    const set = root.dataset.theme;
+    return set === 'dark' || set === 'light' ? set : (prefersDark.matches ? 'dark' : 'light');
+  };
+  const labelTheme = () => { themeButton.textContent = theme() === 'dark' ? 'Light mode' : 'Dark mode'; };
+  themeButton.addEventListener('click', () => {
+    const next = theme() === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ra-theme', next); } catch {}
+    labelTheme();
+  });
+  new MutationObserver(labelTheme).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  prefersDark.addEventListener('change', labelTheme);
+  labelTheme();
+  themeButton.hidden = false;
+
+  // Mark the section being read in the navigation
+  const spots = [...document.querySelectorAll('.top nav a')]
+    .map(link => ({ link, section: document.getElementById(link.hash.slice(1)) }))
+    .filter(spot => spot.section);
+  let queued = false;
+  const markSection = () => {
+    queued = false;
+    const line = innerHeight * 0.35;
+    let current = null;
+    for (const spot of spots) if (spot.section.getBoundingClientRect().top <= line) current = spot;
+    if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4) current = spots[spots.length - 1];
+    for (const spot of spots) {
+      if (spot === current) spot.link.setAttribute('aria-current', 'location');
+      else spot.link.removeAttribute('aria-current');
+    }
+  };
+  const queueMark = () => { if (!queued) { queued = true; requestAnimationFrame(markSection); } };
+  addEventListener('scroll', queueMark, { passive: true });
+  addEventListener('resize', queueMark);
+
+  // Work filter
+  const filter = document.getElementById('work-filter');
+  const filterButtons = [...filter.querySelectorAll('button[data-area]')];
+  const filterStatus = document.getElementById('work-status');
+  const projects = [...document.querySelectorAll('.project[data-areas]')];
+  const areasOf = project => project.dataset.areas.split(' ');
+  const knownAreas = new Set(filterButtons.map(button => button.dataset.area));
+  for (const button of filterButtons) {
+    if (button.dataset.area === 'all') continue;
+    const count = document.createElement('span');
+    count.className = 'n';
+    count.textContent = projects.filter(project => areasOf(project).includes(button.dataset.area)).length;
+    button.append(count);
+    button.setAttribute('aria-label', `${button.firstChild.textContent}, ${count.textContent} projects`);
   }
-  clearTimeout(resetTimer);
-  resetTimer = setTimeout(() => { copyButton.textContent = 'Copy email'; }, 2600);
-});
+  const showArea = area => {
+    state.area = area;
+    let shown = 0;
+    for (const project of projects) {
+      const on = area === 'all' || areasOf(project).includes(area);
+      project.hidden = !on;
+      if (on) shown += 1;
+    }
+    for (const group of document.querySelectorAll('.pair')) group.hidden = [...group.children].every(child => child.hidden);
+    for (const row of document.querySelectorAll('.work .row')) row.hidden = !row.querySelector('.project:not([hidden])');
+    for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.area === area));
+    filterStatus.textContent = area === 'all'
+      ? `Showing all ${projects.length} projects`
+      : `Showing ${shown} of ${projects.length} projects`;
+    queueMark();
+  };
+  for (const button of filterButtons) button.addEventListener('click', () => showArea(button.dataset.area));
+
+  // Pipeline diagram: a control to pause its motion
+  const lanes = document.getElementById('lanes');
+  const pauseButton = document.getElementById('lanes-pause');
+  const stillness = matchMedia('(prefers-reduced-motion: reduce)');
+  pauseButton.addEventListener('click', () => {
+    const paused = lanes.classList.toggle('paused');
+    pauseButton.textContent = paused ? 'Play motion' : 'Pause motion';
+  });
+  const fitPause = () => { pauseButton.hidden = stillness.matches; };
+  stillness.addEventListener('change', fitPause);
+  fitPause();
+
+  // ---------- Games ----------
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  const shuffle = list => {
+    const out = [...list];
+    for (let i = out.length - 1; i > 0; i -= 1) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [out[i], out[j]] = [out[j], out[i]];
+    }
+    return out;
+  };
+  // el('p', { class: 'hint', text: 'Words' }, child, child)
+  const el = (tag, props = {}, ...kids) => {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(props)) {
+      if (value === false || value == null) continue;
+      if (key === 'class') node.className = value;
+      else if (key === 'text') node.textContent = value;
+      else if (key === 'html') node.innerHTML = value;
+      else if (key === 'click') node.addEventListener('click', value);
+      else node.setAttribute(key, value === true ? '' : value);
+    }
+    node.append(...kids.filter(kid => kid != null && kid !== false));
+    return node;
+  };
+  const show = (body, ...nodes) => body.replaceChildren(...nodes.filter(Boolean));
+  const trim = number => (Number.isInteger(number) ? String(number) : number.toFixed(1));
+  const projectLink = hash => el('a', { href: hash, 'data-project': true, text: 'Read about the project' });
+  // A link to a project always lands: clear the work filter first
+  document.addEventListener('click', event => {
+    if (event.target.closest && event.target.closest('a[data-project]')) showArea('all');
+  });
+
+  // ----- Game 1: get the goal sheet approved (Incentive Management Platform) -----
+  const goals = document.querySelector('#game-goals .game-body');
+  const LEVELS = ['L1', 'L2', 'L3', 'L4'];
+  const SHARE = [0, 0.25, 0.5, 0.75, 1]; // share of a KPI's points: below L1, L1, L2, L3, L4
+  const KPIS = [
+    { name: 'GMV', better: 'higher', entry: '% of baseline', bands: [100, 105, 110, 120], unit: '%' },
+    { name: 'In-stock rate', better: 'higher', entry: 'absolute', bands: [90, 93, 96, 98], unit: '%' },
+    { name: 'New listings', better: 'higher', entry: 'absolute', bands: [200, 300, 400, 500], unit: '' },
+    { name: 'Return rate', better: 'lower', entry: 'absolute', bands: [6, 5, 4, 3], unit: '%' },
+    { name: 'Late deliveries', better: 'lower', entry: 'absolute', bands: [8, 6, 4, 2], unit: '%' },
+    { name: 'Order defects', better: 'lower', entry: '% of baseline', bands: [100, 90, 80, 70], unit: '%' },
+  ];
+  let sheet;
+
+  // Three KPIs (at least one lower-is-better) with two planted mistakes: the points and one KPI's targets
+  const newSheet = () => {
+    const first = pick(KPIS.filter(kpi => kpi.better === 'lower'));
+    const others = shuffle(KPIS.filter(kpi => kpi !== first)).slice(0, 2);
+    const split = shuffle(pick([[40, 30, 30], [50, 30, 20], [40, 40, 20], [60, 20, 20]]));
+    const rows = shuffle([first, ...others]).map((kpi, i) => ({ kpi, points: split[i], bands: [...kpi.bands] }));
+    const off = pick(rows);
+    off.points += pick(off.points >= 30 ? [10, 20, -10] : [10, 20]);
+    pick(rows).bands.reverse();
+    sheet = { rows, submissions: 0 };
+  };
+  const totalPoints = () => sheet.rows.reduce((sum, row) => sum + row.points, 0);
+  const sheetProblems = () => {
+    const problems = [];
+    if (totalPoints() !== 100) problems.push({ text: `Points add up to ${totalPoints()}. They need to add up to 100.` });
+    for (const row of sheet.rows) {
+      const rising = row.bands[0] < row.bands[3];
+      const wanted = row.kpi.better === 'higher';
+      if (rising !== wanted) {
+        problems.push({ row, text: `${row.kpi.name} is ${row.kpi.better}-is-better, so its targets must ${wanted ? 'rise' : 'fall'} from L1 to L4.` });
+      }
+    }
+    return problems;
+  };
+
+  const drawSheet = (problems = []) => {
+    const totalLine = el('p', { class: 'total' });
+    const drawTotal = () => {
+      totalLine.replaceChildren('Total points: ', el('b', { text: totalPoints() }), ' of 100');
+      totalLine.classList.toggle('off', totalPoints() !== 100);
+    };
+    const cards = sheet.rows.map(row => {
+      const { kpi } = row;
+      const out = el('output', { text: row.points });
+      const less = el('button', { class: 'step', type: 'button', 'aria-label': `Fewer points for ${kpi.name}`, text: '−' });
+      const more = el('button', { class: 'step', type: 'button', 'aria-label': `More points for ${kpi.name}`, text: '+' });
+      const setPoints = change => {
+        row.points = Math.min(80, Math.max(10, row.points + change));
+        out.textContent = row.points;
+        less.disabled = row.points <= 10;
+        more.disabled = row.points >= 80;
+        drawTotal();
+      };
+      less.addEventListener('click', () => setPoints(-10));
+      more.addEventListener('click', () => setPoints(10));
+      setPoints(0);
+      const bands = el('span', { class: 'band-list' });
+      const drawBands = () => bands.replaceChildren(
+        ...row.bands.map((value, i) => el('span', { class: 'band' }, el('i', { text: LEVELS[i] }), `${value}${kpi.unit}`)));
+      drawBands();
+      const flip = el('button', {
+        class: 'pill', type: 'button', text: 'Reverse targets', 'aria-label': `Reverse targets for ${kpi.name}`,
+        click: () => { row.bands.reverse(); drawBands(); },
+      });
+      return el('div', { class: problems.some(problem => problem.row === row) ? 'kpi flag' : 'kpi' },
+        el('div', { class: 'kpi-head' },
+          el('b', { text: kpi.name }),
+          el('span', { text: `${kpi.better === 'higher' ? 'Higher' : 'Lower'} is better, ${kpi.entry}` }),
+          el('span', { class: 'kpi-points' }, 'Points', less, out, more)),
+        el('div', { class: 'kpi-bands' }, bands, flip));
+    });
+    show(goals,
+      el('p', { class: 'game-meta' },
+        el('span', {}, problems.length ? 'Sent back. ' : '', 'Submission ', el('b', { text: sheet.submissions + 1 }))),
+      el('p', { class: 'hint', text: 'Points must total 100. L1 is the minimum target and L4 the stretch, so targets rise from L1 to L4 when higher is better and fall when lower is better.' }),
+      el('div', { class: 'kpis' }, ...cards),
+      totalLine,
+      el('button', { class: 'pill solid', type: 'button', text: 'Submit for review', click: submitSheet }),
+      problems.length ? el('ul', { class: 'problems bad', role: 'alert' }, ...problems.map(problem => el('li', { text: problem.text }))) : null);
+  };
+  const submitSheet = () => {
+    sheet.submissions += 1;
+    const problems = sheetProblems();
+    if (problems.length) {
+      drawSheet(problems);
+      goals.focus({ preventScroll: true });
+      return;
+    }
+    show(goals,
+      el('p', { class: 'headline good', text: sheet.submissions === 1 ? 'Approved on the first submission.' : `Approved on submission ${sheet.submissions}.` }),
+      el('p', { text: 'The sheet is locked for the month. Next, the scoring pipeline works out the level each KPI reached and turns the weighted points into one score.' }),
+      el('ul', { class: 'scores' }, ...sheet.rows.map(row => el('li', {},
+        el('b', { text: row.kpi.name }),
+        el('span', { class: 'got', text: `${row.points} points` }),
+        el('span', { class: 'how', text: `Targets: ${row.bands.map((value, i) => `${LEVELS[i]} ${value}${row.kpi.unit}`).join(', ')}` })))),
+      el('button', { class: 'pill solid', type: 'button', text: 'Run the month', click: runMonth }));
+    goals.focus({ preventScroll: true });
+  };
+  // Where a KPI lands for the month: a level reached (0 is below L1) and a value inside that band
+  const landing = row => {
+    const reached = pick([0, 1, 2, 2, 3, 3, 3, 4, 4, 4, 4]);
+    const bands = row.bands;
+    const step = (bands[3] - bands[0]) / 3; // negative when lower is better
+    const from = reached === 0 ? bands[0] - step : bands[reached - 1];
+    const to = reached === 0 ? bands[0] : reached === 4 ? bands[3] + step : bands[reached];
+    const places = Math.abs(bands[3] - bands[0]) < 12 ? 1 : 0;
+    const value = Number((from + (to - from) * (0.2 + Math.random() * 0.6)).toFixed(places));
+    return { reached, value };
+  };
+  const runMonth = () => {
+    const quick = stillness.matches;
+    const list = el('ul', { class: 'scores', 'aria-live': 'polite' });
+    show(goals,
+      el('p', { class: 'game-meta' },
+        el('span', {}, el('b', { text: 'Month closed' })),
+        el('span', { text: 'L1 earns 25% of a KPI’s points, L2 50%, L3 75%, L4 100%' })),
+      list);
+    let score = 0;
+    sheet.rows.forEach((row, i) => {
+      const { reached, value } = landing(row);
+      const earned = row.points * SHARE[reached];
+      score += earned;
+      setTimeout(() => list.append(el('li', {},
+        el('b', { text: row.kpi.name }),
+        el('span', { class: 'got', text: `${trim(earned)} of ${row.points} points` }),
+        el('span', { class: 'how', text: `Landed at ${value}${row.kpi.unit}${row.kpi.entry === '% of baseline' ? ' of baseline' : ''}, ${reached ? `reaching ${LEVELS[reached - 1]}` : 'below L1'}` }),
+        el('span', { class: 'meter' }, el('i', { style: `width:${SHARE[reached] * 100}%` })))), quick ? 0 : 500 * (i + 1));
+    });
+    setTimeout(() => {
+      const bracket = score >= 85 ? 'A' : score >= 65 ? 'B' : score >= 40 ? 'C' : 'D';
+      goals.append(
+        el('p', { class: 'headline', text: `Score ${trim(score)} of 100. That maps to incentive bracket ${bracket}.` }),
+        el('p', { text: 'The real platform runs this cycle for category teams across Noon’s GCC markets, with a versioned KPI catalog and goal builder, a BigQuery scoring pipeline, and a submit, review, re-submit workflow.' }),
+        el('p', { class: 'actions' },
+          el('button', { class: 'pill solid', type: 'button', text: 'Play again', click: startGoals }),
+          projectLink('#project-incentive')));
+    }, quick ? 0 : 500 * (sheet.rows.length + 1));
+  };
+  const startGoals = () => {
+    newSheet();
+    drawSheet();
+    goals.focus({ preventScroll: true });
+  };
+  show(goals,
+    el('p', { text: 'You are a category lead. This month’s goal sheet has two mistakes in it. Fix them, submit the sheet for review, then watch the month get scored.' }),
+    el('p', { class: 'hint', text: 'Points must total 100. L1 is the minimum target and L4 the stretch target, so targets rise from L1 to L4 when higher is better and fall when lower is better.' }),
+    el('button', { class: 'pill solid', type: 'button', text: 'Start', 'aria-label': 'Start the goal sheet game', click: startGoals }));
+
+  // ----- Game 2: match the SKU (Amazon product mapping) -----
+  const matchPanel = document.getElementById('game-match');
+  const match = matchPanel.querySelector('.game-body');
+  const LANES = {
+    barcode: { name: 'Barcode', hint: 'Match on the barcode.' },
+    brand: { name: 'Brand catalog pulls', hint: 'These candidates come from the brand’s catalog.' },
+    model: { name: 'Model numbers', hint: 'Match on the model number.' },
+    vision: { name: 'Vision', hint: 'Only a picture to go on.' },
+    llm: { name: 'LLM matching', hint: 'A messy seller title to make sense of.' },
+  };
+  // Invented brands and products
+  const CATALOG = [
+    { brand: 'Aquenta', name: 'Water Bottle', other: 'Lunch Box', code: 'AB', shape: 'bottle', sizes: ['500 ml', '750 ml', '1 L'], colours: ['Teal', 'Coral', 'Grey'], packs: [1, 2] },
+    { brand: 'Sahlo', name: 'Raw Honey', other: 'Date Syrup', code: 'SH', shape: 'jar', tint: 'Amber', sizes: ['250 g', '500 g', '1 kg'], colours: [], packs: [1, 2, 3] },
+    { brand: 'Quillet', name: 'Notebook', other: 'Sketch Pad', code: 'QN', shape: 'book', sizes: ['A5', 'A4'], colours: ['Black', 'Red', 'Navy'], packs: [1, 3] },
+    { brand: 'Lumavo', name: 'LED Bulb', other: 'Desk Lamp', code: 'LB', shape: 'bulb', sizes: ['9 W', '12 W'], colours: ['Warm white', 'Cool white'], packs: [1, 2, 4] },
+    { brand: 'Brivane', name: 'Kettle', other: 'Water Jug', code: 'KT', sizes: ['1.0 L', '1.7 L'], colours: ['Steel', 'Black'], packs: [1] },
+    { brand: 'Vantu', name: 'Earbuds', other: 'Headphones', code: 'VE', sizes: [], colours: ['Black', 'White', 'Blue'], packs: [1] },
+  ];
+  const titleOf = v => [`${v.p.brand} ${v.name}`, v.size, v.colour, v.p.packs.length > 1 && `pack of ${v.pack}`].filter(Boolean).join(', ');
+  const ends = word => (word[0] + word[word.length - 1]).toUpperCase();
+  const modelOf = v => [v.p.code, v.size && v.size.replace(/[ .]/g, '').toUpperCase(), v.colour && ends(v.colour), v.pack > 1 && `X${v.pack}`].filter(Boolean).join('-');
+  const barcodeOf = v => {
+    let hash = 7;
+    for (const ch of titleOf(v)) hash = (hash * 31 + ch.charCodeAt(0)) % 99999999999;
+    const digits = '20' + String(hash).padStart(11, '0');
+    return `${digits[0]} ${digits.slice(1, 7)} ${digits.slice(7)}`;
+  };
+  const SIZE_ALT = {
+    '500 ml': ['500ml', '0.5 ltr'], '750 ml': ['750ml', '0.75 ltr'], '1 L': ['1000ml', '1ltr'],
+    '250 g': ['250gm', '0.25kg'], '500 g': ['500gm', '0.5kg'], '1 kg': ['1000g', '1 kilo'],
+    'A5': ['a5 size'], 'A4': ['a4 size'], '9 W': ['9watt', '9 w'], '12 W': ['12watt', '12 w'],
+    '1.0 L': ['1000ml', '1ltr'], '1.7 L': ['1700ml', '1.7ltr'],
+  };
+  const COLOUR_ALT = { Black: 'blk', White: 'wht', Blue: 'blu', Teal: 'teal', Coral: 'coral', Grey: 'gry', Red: 'red', Navy: 'navy blue', Steel: 'ss steel', 'Warm white': 'warm wht', 'Cool white': 'cool wht' };
+  const typo = text => {
+    const words = text.toLowerCase().split(' ');
+    const i = words.reduce((best, word, k) => (word.length > words[best].length ? k : best), 0);
+    const word = words[i];
+    const at = 1 + Math.floor(Math.random() * (word.length - 2));
+    words[i] = word.slice(0, at) + word[at + 1] + word[at] + word.slice(at + 2);
+    return words.join(' ');
+  };
+  // The same SKU the way a seller might type it
+  const messyOf = v => {
+    const parts = {
+      brand: v.p.brand.toLowerCase(),
+      name: typo(v.name),
+      size: v.size ? pick(SIZE_ALT[v.size]) : '',
+      colour: v.colour ? COLOUR_ALT[v.colour] : '',
+      pack: v.p.packs.length > 1 ? (v.pack === 1 ? pick(['single', '1pc']) : pick([`x${v.pack}`, `${v.pack} pcs`, `set of ${v.pack}`])) : '',
+    };
+    const order = pick([['brand', 'name', 'size', 'colour', 'pack'], ['size', 'colour', 'brand', 'name', 'pack'], ['name', 'brand', 'pack', 'size', 'colour']]);
+    return order.map(key => parts[key]).filter(Boolean).join(' ');
+  };
+  const TINT = { Teal: '#1E9E8F', Coral: '#F0705A', Grey: '#8A90A6', Black: '#232838', Red: '#D9363E', Navy: '#2A3EB0', Amber: '#E0A526', 'Warm white': '#FFD27A', 'Cool white': '#BFDCFF' };
+  const SHAPES = {
+    bottle: c => `<rect x="-9" y="-32" width="18" height="32" rx="5" fill="${c}"/><rect x="-4" y="-40" width="8" height="9" fill="${c}"/><rect x="-6" y="-46" width="12" height="7" rx="2" fill="#232838"/>`,
+    jar: c => `<rect x="-12" y="-28" width="24" height="28" rx="6" fill="${c}"/><rect x="-10" y="-36" width="20" height="9" rx="2" fill="#232838"/>`,
+    book: c => `<rect x="-12" y="-34" width="24" height="34" rx="2" fill="${c}"/><rect x="-12" y="-34" width="5" height="34" fill="#000" fill-opacity=".22"/><rect x="-3" y="-26" width="11" height="6" rx="1" fill="#fff" fill-opacity=".85"/>`,
+    bulb: c => `<circle cx="0" cy="-22" r="12" fill="${c}" stroke="#232838" stroke-opacity=".35"/><rect x="-6" y="-11" width="12" height="11" rx="2" fill="#6B7280"/>`,
+  };
+  // A product picture: one mark per item in the pack, drawn larger for larger sizes
+  const pictureOf = v => {
+    const { p } = v;
+    const scale = p.sizes.length > 1 ? 0.62 + 0.38 * p.sizes.indexOf(v.size) / (p.sizes.length - 1) : 1;
+    const gap = v.pack > 3 ? 28 : 34;
+    const left = 60 - (v.pack - 1) * gap / 2;
+    let marks = '';
+    for (let i = 0; i < v.pack; i += 1) {
+      marks += `<g transform="translate(${left + i * gap} 60) scale(${scale.toFixed(2)})">${SHAPES[p.shape](TINT[v.colour || p.tint])}</g>`;
+    }
+    const label = [v.pack, (v.colour || '').toLowerCase(), p.shape + (v.pack > 1 ? 's' : '')].filter(Boolean).join(' ') + (v.size ? `, ${v.size}` : '');
+    return `<svg class="pic" viewBox="0 0 120 68" role="img" aria-label="${label}">${marks}</svg>`;
+  };
+  const variantOf = p => ({ p, name: p.name, size: p.sizes.length ? pick(p.sizes) : null, colour: p.colours.length ? pick(p.colours) : null, pack: pick(p.packs) });
+  // Two near misses: the same product with one of pack, size or colour changed
+  const decoysOf = (truth, attrs = ['pack', 'size', 'colour']) => {
+    const options = { pack: truth.p.packs, size: truth.p.sizes, colour: truth.p.colours };
+    const all = [];
+    for (const attr of attrs) {
+      for (const value of options[attr]) if (value !== truth[attr]) all.push({ ...truth, [attr]: value, diff: attr });
+    }
+    const mixed = shuffle(all);
+    return [mixed[0], mixed.find(decoy => decoy.diff !== mixed[0].diff) || mixed[1]];
+  };
+
+  let game;
+  const newRound = () => {
+    const lane = game.lanes[game.round - 1];
+    const truth = variantOf(pick(lane === 'vision' ? CATALOG.filter(p => p.shape) : CATALOG));
+    // In a picture, pack and colour can be told apart at a glance; size cannot, so pictures never differ by size
+    const decoys = decoysOf(truth, lane === 'vision' ? ['pack', 'colour'] : undefined);
+    if (lane === 'brand') decoys[1] = { ...truth, name: truth.p.other, diff: 'product' };
+    const options = shuffle([truth, ...decoys]);
+    Object.assign(game, { lane, truth, options, answer: options.indexOf(truth), locked: false });
+    matchPanel.answer = game.answer;
+  };
+  const drawRound = () => {
+    const { lane, truth, options } = game;
+    const sku = el('div', { class: 'sku' }, el('small', { text: 'Noon SKU' }));
+    if (lane === 'vision') sku.append(el('span', { html: pictureOf(truth) }));
+    else if (lane === 'llm') sku.append(el('b', { text: messyOf(truth) }));
+    else {
+      sku.append(el('b', { text: titleOf(truth) }));
+      if (lane === 'barcode') sku.append(el('span', { text: `Barcode ${barcodeOf(truth)}` }));
+      if (lane === 'model') sku.append(el('span', { text: `Model ${modelOf(truth)}` }));
+    }
+    game.buttons = options.map((option, i) => {
+      const button = el('button', { class: 'cand', type: 'button', click: () => choose(i) }, el('span', { class: 'key', text: i + 1 }));
+      if (lane === 'vision') button.append(el('span', { html: pictureOf(option) }));
+      else {
+        button.append(el('span', { text: titleOf(option) }));
+        if (lane === 'barcode') button.append(el('small', { text: `Barcode ${barcodeOf(option)}` }));
+        if (lane === 'model') button.append(el('small', { text: `Model ${modelOf(option)}` }));
+      }
+      return button;
+    });
+    game.say = el('p', { class: 'say', 'aria-live': 'polite' });
+    show(match,
+      el('p', { class: 'game-meta' },
+        el('span', {}, 'SKU ', el('b', { text: game.round }), ` of ${game.total}`),
+        el('span', {}, 'Lane: ', el('b', { text: LANES[lane].name }))),
+      sku,
+      el('p', { class: 'hint', text: `${LANES[lane].hint} Which Amazon listing is the same product?` }),
+      el('div', { class: lane === 'vision' ? 'cands pics' : 'cands' }, ...game.buttons),
+      game.say);
+    match.focus({ preventScroll: true });
+    game.since = performance.now();
+  };
+  const choose = i => {
+    if (!game || game.over || game.locked) return;
+    game.locked = true;
+    game.active += performance.now() - game.since; // only the time spent deciding counts
+    const { truth, options, buttons, say } = game;
+    for (const button of buttons) button.disabled = true;
+    buttons[game.answer].classList.add('right');
+    if (i === game.answer) {
+      game.hits += 1;
+      say.textContent = 'Matched.';
+      say.className = 'say good';
+      setTimeout(advance, 650);
+      return;
+    }
+    buttons[i].classList.add('wrong');
+    const picked = options[i];
+    const why = picked.diff === 'product' ? 'Same brand, different product.'
+      : picked.diff === 'pack' ? `That listing is a pack of ${picked.pack}. The SKU is a pack of ${truth.pack}. The pack check catches it.`
+      : `That listing is ${picked[picked.diff]}. The SKU is ${truth[picked.diff]}. The ${picked.diff} check catches it.`;
+    say.textContent = `No match. ${why}`;
+    say.className = 'say bad';
+    const next = el('button', { class: 'pill solid', type: 'button', text: game.round === game.total ? 'See the result' : 'Next SKU', click: advance });
+    match.append(next);
+    next.focus({ preventScroll: true });
+  };
+  const advance = () => {
+    if (game.round === game.total) { finishMatch(); return; }
+    game.round += 1;
+    newRound();
+    drawRound();
+  };
+  const finishMatch = () => {
+    game.over = true;
+    matchPanel.answer = undefined;
+    const seconds = Math.max(1, Math.round(game.active / 1000));
+    const perDay = Math.round(game.total / Math.max(game.active / 1000, 1) * 86400 / 100) * 100;
+    const accuracy = Math.round(game.hits / game.total * 100);
+    show(match,
+      el('p', { class: 'headline', text: `You matched ${game.hits} of ${game.total} SKUs in ${seconds} ${seconds === 1 ? 'second' : 'seconds'}.` }),
+      el('p', { text: `At that pace, around the clock, you would clear about ${perDay.toLocaleString('en-US')} SKUs a day at ${accuracy}% accuracy.` }),
+      el('p', {}, 'The pipeline I built clears about ', el('mark', { text: '90K SKUs a day' }), ' at ', el('mark', { text: '98.5% audited accuracy' }), ', for about ', el('mark', { text: '$0.37 per 1,000 SKUs' }), '.'),
+      el('p', { class: 'actions' },
+        el('button', { class: 'pill solid', type: 'button', text: 'Play again', click: startMatch }),
+        projectLink('#project-mapping')));
+    match.focus({ preventScroll: true });
+  };
+  const startMatch = () => {
+    const kinds = Object.keys(LANES);
+    const lanes = shuffle(kinds); // every lane once, then three more
+    while (lanes.length < 8) {
+      const next = pick(kinds);
+      if (next !== lanes[lanes.length - 1]) lanes.push(next);
+    }
+    game = { lanes, total: 8, round: 1, hits: 0, active: 0, over: false };
+    newRound();
+    drawRound();
+  };
+  document.addEventListener('keydown', event => {
+    if (!game || game.over || game.locked || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (!matchPanel.contains(document.activeElement)) return;
+    const i = ['1', '2', '3'].indexOf(event.key);
+    if (i >= 0) { event.preventDefault(); choose(i); }
+  });
+  show(match,
+    el('p', { text: 'You are the matching engine. For each Noon SKU, pick the Amazon listing that is the same product in the same pack, size and colour. Eight SKUs, each through one of the pipeline’s five lanes.' }),
+    el('p', { class: 'hint', text: 'Pick a listing, or press 1, 2 or 3 on a keyboard.' }),
+    el('button', { class: 'pill solid', type: 'button', text: 'Start', 'aria-label': 'Start the matching game', click: startMatch }));
+
+
+  // Draw the first state. On Claude, a republish hands back what the visitor had chosen.
+  const start = saved => {
+    if (saved && typeof saved === 'object') {
+      if (knownAreas.has(saved.area)) state.area = saved.area;
+    }
+    showArea(state.area);
+    filter.hidden = false;
+    document.getElementById('lanes-controls').hidden = false;
+    markSection();
+  };
+  const hot = window.claude?.hot;
+  hot?.snapshot?.(() => state);
+  start(hot?.data ?? {});
+  hot?.ready?.(start);
+})();
 </script>
 </body>
 </html>
